@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import NavBar from "../components/navbar";
+import { ClerkProvider } from "@clerk/nextjs";
+import ReactQueryClientProvider from "@/components/react-query-client-provider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,12 +26,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
-    </html>
+    <ClerkProvider>
+      
+        <html lang="en">
+          <body
+            className={`${geistSans.variable} ${geistMono.variable} antialiased text-gray-900`}
+          >
+            <ReactQueryClientProvider>
+            <NavBar />
+            <div className="min-h-screen pt-16 px-4 bg-gray-50 my-10 px-50">
+              {children}
+            </div>
+            </ReactQueryClientProvider>
+          </body>
+        </html>
+    </ClerkProvider>
   );
 }
